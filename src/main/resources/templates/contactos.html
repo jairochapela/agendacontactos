@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos</title>
+</head>
+<body>
+    <h1>Contactos</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="contacto : ${contactos}">
+                <td th:text="${contacto.id}"></td>
+                <td><a th:href="@{/contactos/{id}(id=${contacto.id})}" th:text="${contacto.nombre}"></a></td>
+                <td th:text="${contacto.direccion}"></td>
+                <td th:text="${contacto.telefono}"></td>
+                <td th:text="${contacto.email}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr/>
+
+    <a th:href="@{/contactos/new}">Crear Nuevo Contacto</a>
+
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Contacto</title>
+</head>
+<body>
+
+    <h1 th:text="${contacto.nombre}"></h1>
+
+    <form th:action="@{/contactos/{id}/edit(id=${contacto.id})}" method="post">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" th:value="${contacto.nombre}" /><br/>
+
+        <label for="direccion">Dirección:</label>
+        <input type="text" id="direccion" name="direccion" th:value="${contacto.direccion}" /><br/>
+
+        <label for="telefono">Teléfono:</label>
+        <input type="text" id="telefono" name="telefono" th:value="${contacto.telefono}" /><br/>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" th:value="${contacto.email}" /><br/>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/contactos}">Volver a la lista</a>
+    </form>
+
+    <hr/>
+
+    <form th:action="@{/contactos/{id}/delete(id=${contacto.id})}" method="post">
+        <button type="submit" name="borrar">Borrar usuario</button>  
+    </form>  
+</body>
+</html>
