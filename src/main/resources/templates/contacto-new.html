@@ -4,30 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuevo Contacto</title>
+    <link th:replace="~{base :: estilos}" />
 </head>
 <body>
+    <nav th:replace="~{base :: navegacion}"></nav>
 
-    <h1>Nuevo Contacto</h1>
-
-    <form th:action="@{/contactos/new}" method="post">
-
-        <input type="hidden" id="id" name="id" th:value="${contacto.id}"  />
-
-        <label for="nombre">Nombre:</label>
-        <input type="text" id="nombre" name="nombre" th:value="${contacto.nombre}" /><br/>
-
-        <label for="direccion">Dirección:</label>
-        <input type="text" id="direccion" name="direccion" th:value="${contacto.direccion}" /><br/>
-
-        <label for="telefono">Teléfono:</label>
-        <input type="text" id="telefono" name="telefono" th:value="${contacto.telefono}" /><br/>
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" th:value="${contacto.email}" /><br/>
-
-        <button type="submit">Crear contacto</button>
-        <a th:href="@{/contactos}">Volver a la lista</a>
-    </form>
+    <main class="container">
+        <h1>Nuevo Contacto</h1>
+        <form th:action="@{/contactos/new}" method="post">
+            <input type="hidden" id="id" name="id" th:value="${contacto.id}"  />
+            <div th:insert="~{contacto-edit :: editor}"></div>
+            <button type="submit" class="btn btn-primary">Crear contacto</button>
+            <a th:href="@{/contactos}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+    </main>
  
+    <script th:replace="~{base :: scripts}"></script>
 </body>
 </html>

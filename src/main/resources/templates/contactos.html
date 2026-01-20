@@ -4,54 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contactos</title>
+    <link th:replace="~{base :: estilos}" />
 </head>
 <body>
-    <h1>Contactos</h1>
+    <nav th:replace="~{base :: navegacion}"></nav>
 
-    <form action="" method="get">
-        <label for="q">Buscar:</label>
-        <input type="text" id="q" name="q" th:value="${q}" />
-        <button type="submit">Buscar</button>
-    </form>
+    <main class="container-fluid mt-4">
+        <h1>Contactos</h1>
+        <form action="" method="get">
+            <label for="q">Buscar:</label>
+            <input type="text" id="q" name="q" th:value="${q}" />
+            <button class="btn btn-primary" type="submit">Buscar</button>
+        </form>
 
+        <p th:if="${contactos.size() > 0}">
+            Mostrando contactos del <span th:text="${desde}"></span> al <span th:text="${desde + contactos.size() - 1}"></span>
+        </p>
+        <p th:if="${contactos.isEmpty()}">No hay contactos para mostrar.</p>
 
-    <p th:if="${contactos.size() > 0}">
-        Mostrando contactos del <span th:text="${desde}"></span> al <span th:text="${desde + contactos.size() - 1}"></span>
-    </p>
-    <p th:if="${contactos.isEmpty()}">No hay contactos para mostrar.</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Dirección</th>
-                <th>Teléfono</th>
-                <th>Email</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="contacto : ${contactos}">
-                <td th:text="${contacto.id}"></td>
-                <td><a th:href="@{/contactos/{id}(id=${contacto.id})}" th:text="${contacto.nombre}"></a></td>
-                <td th:text="${contacto.direccion}"></td>
-                <td th:text="${contacto.telefono}"></td>
-                <td th:text="${contacto.email}"></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <a th:href="@{/contactos?(q=${q},pagina=${pagina}-1)}" th:if="${pagina > 1}">Página Anterior</a>
-    <a th:href="@{/contactos?(q=${q},pagina=${pagina}+1)}">Página Siguiente</a>
-
-    <hr/>
-
-    <a th:href="@{/contactos/new}">Crear Nuevo Contacto</a>
+        <table class="table table-striped" th:if="${contactos.size() > 0}">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="contacto : ${contactos}">
+                    <td th:text="${contacto.id}"></td>
+                    <td><a th:href="@{/contactos/{id}(id=${contacto.id})}" th:text="${contacto.nombre}"></a></td>
+                    <td th:text="${contacto.direccion}"></td>
+                    <td th:text="${contacto.telefono}"></td>
+                    <td th:text="${contacto.email}"></td>
+                </tr>
+            </tbody>
+        </table>
 
 
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Cerrar sesión</button>
-    </form>
+        <nav aria-label="Page navigation">
+        <ul class="pagination">
+            <li th:if="${pagina > 1}" class="page-item">
+                <a th:href="@{/contactos?(q=${q},pagina=${pagina}-1)}" class="page-link">Página Anterior</a>
+            </li>
+            <li class="page-item">
+                <a th:href="@{/contactos?(q=${q},pagina=${pagina}+1)}" class="page-link">Página Siguiente</a>
+            </li>
+        </ul>
+        </nav>
 
+        <hr/>
+
+        <a class="btn btn-success" th:href="@{/contactos/new}">Crear Nuevo Contacto</a>
+    </main>
+
+    <script th:replace="~{base :: scripts}"></script>
+  </body>
 </body>
 </html>

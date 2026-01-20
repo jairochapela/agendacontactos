@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>No encontrado</title>
+    <link th:replace="~{base :: estilos}" />
 </head>
 <body>
+    <nav th:replace="~{base :: navegacion}"></nav>
     <h1>Contacto no encontrado</h1>
     <p>El contacto que buscas no existe.</p>   
+
+    <script th:replace="~{base :: scripts}"></script>
 </body>
 </html>

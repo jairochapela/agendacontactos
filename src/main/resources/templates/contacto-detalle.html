@@ -4,24 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalle del Contacto</title>
+    <link th:replace="~{base :: estilos}" />
 </head>
 <body>
+    <nav th:replace="~{base :: navegacion}"></nav>
+    <main class="container">
+        <h1 th:text="${contacto.nombre}"></h1>
+        <dl>
+            <dt>Dirección:</dt>
+            <dd th:text="${contacto.direccion}"></dd>
+            <dt>Teléfono:</dt>
+            <dd th:text="${contacto.telefono}"></dd>
+            <dt>Email:</dt>
+            <dd th:text="${contacto.email}"></dd>
+        </dl>
+        <a th:href="@{/contactos/{id}/edit(id=${contacto.id})}" class="btn btn-primary">Editar Contacto</a>
+        <a th:href="@{/contactos}" class="btn btn-secondary">Volver a la lista</a>
+    </main>
 
-    <h1 th:text="${contacto.nombre}"></h1>
-
-    <dl>
-        <dt>Dirección:</dt>
-        <dd th:text="${contacto.direccion}"></dd>
-
-        <dt>Teléfono:</dt>
-        <dd th:text="${contacto.telefono}"></dd>
-
-        <dt>Email:</dt>
-        <dd th:text="${contacto.email}"></dd>
-    </dl>
-
-    <a th:href="@{/contactos/{id}/edit(id=${contacto.id})}">Editar Contacto</a>
-    <a th:href="@{/contactos}">Volver a la lista</a>
-
+    <script th:replace="~{base :: scripts}"></script>
 </body>
 </html>

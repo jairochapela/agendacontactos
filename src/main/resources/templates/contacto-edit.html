@@ -4,32 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalle del Contacto</title>
+    <link th:replace="~{base :: estilos}" />
 </head>
 <body>
+    <nav th:replace="~{base :: navegacion}"></nav>
 
-    <h1 th:text="${contacto.nombre}"></h1>
-
-    <form th:action="@{/contactos/{id}/edit(id=${contacto.id})}" method="post">
-        <label for="nombre">Nombre:</label>
-        <input type="text" id="nombre" name="nombre" th:value="${contacto.nombre}" /><br/>
-
-        <label for="direccion">Dirección:</label>
-        <input type="text" id="direccion" name="direccion" th:value="${contacto.direccion}" /><br/>
-
-        <label for="telefono">Teléfono:</label>
-        <input type="text" id="telefono" name="telefono" th:value="${contacto.telefono}" /><br/>
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" th:value="${contacto.email}" /><br/>
-
-        <button type="submit">Guardar</button>
-        <a th:href="@{/contactos}">Volver a la lista</a>
-    </form>
-
-    <hr/>
-
-    <form th:action="@{/contactos/{id}/delete(id=${contacto.id})}" method="post">
-        <button type="submit" name="borrar">Borrar usuario</button>  
-    </form>  
+    <main class="container">
+        <h1 th:text="${contacto.nombre}"></h1>
+        <form th:action="@{/contactos/{id}/edit(id=${contacto.id})}" method="post">
+            <div th:fragment="editor">
+                <label for="nombre" class="form-label">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" th:value="${contacto.nombre}" class="form-control" /><br/>
+                <label for="direccion" class="form-label">Dirección:</label>
+                <input type="text" id="direccion" name="direccion" th:value="${contacto.direccion}" class="form-control" /><br/>
+                <label for="telefono" class="form-label">Teléfono:</label>
+                <input type="text" id="telefono" name="telefono" th:value="${contacto.telefono}" class="form-control" /><br/>
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" id="email" name="email" th:value="${contacto.email}" class="form-control" /><br/>
+            </div>
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <a th:href="@{/contactos}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+        <hr/>
+        <form th:action="@{/contactos/{id}/delete(id=${contacto.id})}" method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar este contacto?');">
+            <button class="btn btn-danger" type="submit" name="borrar">Borrar usuario</button>
+        </form>
+    </main>
+    
+    <script th:replace="~{base :: scripts}"></script>
 </body>
 </html>
