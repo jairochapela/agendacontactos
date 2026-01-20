@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class ControladorAgenda {
@@ -22,10 +23,22 @@ public class ControladorAgenda {
     }
 
     @GetMapping("/contactos")
-    public String mostrarContactos(Model modelUI) {
+    public String mostrarContactos(
+        @RequestParam(required = false) String q,
+        @RequestParam(defaultValue = "1") int pagina,
+        Model modelUI
+    ) {
         ContactoDAO contactoDAO = new ContactoDAO();
-        List<Contacto> contactos = contactoDAO.obtenerContactos();
+        int itemsPorPagina = 20;
+        if (pagina < 1) {
+            pagina = 1;
+        }
+        int desde = (pagina - 1) * itemsPorPagina;
+        List<Contacto> contactos = contactoDAO.obtenerContactos(q, desde, itemsPorPagina);
         modelUI.addAttribute("contactos", contactos);
+        modelUI.addAttribute("pagina", pagina);
+        modelUI.addAttribute("desde", desde + 1);
+        modelUI.addAttribute("q", q);
         return "contactos";
     }
 

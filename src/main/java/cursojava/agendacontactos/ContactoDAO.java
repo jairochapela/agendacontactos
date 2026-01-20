@@ -22,7 +22,7 @@ public class ContactoDAO {
     }
 
 
-    public List<Contacto> obtenerContactos() {
+    public List<Contacto> obtenerContactos(String q, int desde, int cantidad) {
         List<Contacto> contactos = new ArrayList<>();
 
         try {
@@ -31,8 +31,14 @@ public class ContactoDAO {
                             username,
                             password);
 
-            Statement stmt = con.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT * FROM contactos");
+            if (q == null) {
+                q = "";
+            }
+            PreparedStatement stmt = con.prepareStatement("SELECT * FROM contactos WHERE nombre ILIKE ? LIMIT ? OFFSET ?");
+            stmt.setString(1, "%" + q + "%");
+            stmt.setInt(2, cantidad);
+            stmt.setInt(3, desde);
+            ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Contacto contacto = new Contacto(

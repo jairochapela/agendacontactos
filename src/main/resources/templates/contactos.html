@@ -8,6 +8,18 @@
 <body>
     <h1>Contactos</h1>
 
+    <form action="" method="get">
+        <label for="q">Buscar:</label>
+        <input type="text" id="q" name="q" th:value="${q}" />
+        <button type="submit">Buscar</button>
+    </form>
+
+
+    <p th:if="${contactos.size() > 0}">
+        Mostrando contactos del <span th:text="${desde}"></span> al <span th:text="${desde + contactos.size() - 1}"></span>
+    </p>
+    <p th:if="${contactos.isEmpty()}">No hay contactos para mostrar.</p>
+
     <table>
         <thead>
             <tr>
@@ -28,6 +40,9 @@
             </tr>
         </tbody>
     </table>
+
+    <a th:href="@{/contactos?(q=${q},pagina=${pagina}-1)}" th:if="${pagina > 1}">Página Anterior</a>
+    <a th:href="@{/contactos?(q=${q},pagina=${pagina}+1)}">Página Siguiente</a>
 
     <hr/>
 
